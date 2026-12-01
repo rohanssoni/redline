@@ -23,12 +23,12 @@ function usedTries(count: number): unknown[] {
 }
 
 describe('the daily rule itself', () => {
-  it('allows three tries and no fourth', () => {
-    expect(ANONYMOUS_TRIES_PER_DAY).toBe(3);
+  it('allows twenty-five tries and no twenty-sixth', () => {
+    expect(ANONYMOUS_TRIES_PER_DAY).toBe(25);
     expect(withinDailyLimit(0)).toBe(true);
-    expect(withinDailyLimit(2)).toBe(true);
-    expect(withinDailyLimit(3)).toBe(false);
-    expect(withinDailyLimit(9)).toBe(false);
+    expect(withinDailyLimit(24)).toBe(true);
+    expect(withinDailyLimit(25)).toBe(false);
+    expect(withinDailyLimit(30)).toBe(false);
   });
 
   it('counts by UTC day, so the count turns over at one moment for everybody', () => {

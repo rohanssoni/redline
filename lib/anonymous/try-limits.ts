@@ -9,7 +9,9 @@
  *
  * The numbers were chosen for this build and recorded on issue #19:
  *
- * - **Three tries per caller per UTC day.** Set back to three on 2026-10-06,
+ * - **Twenty-five tries per caller per UTC day, for 2026-12-01 only.** Raised
+ *   from three for one day; set it back to three on 2026-12-02.
+ * - **Three tries per caller per UTC day** (the standing value). Set back to three on 2026-10-06,
  *   once the adversarial pass's findings were fixed. It had been five since
  *   2026-10-02 and fifteen for a day while those fixes were checked on live and
  *   preview deployments, which share one count per connection. A read that
@@ -22,7 +24,7 @@
  */
 
 /** Tries one caller gets in a calendar day, UTC. */
-export const ANONYMOUS_TRIES_PER_DAY = 3;
+export const ANONYMOUS_TRIES_PER_DAY = 25;
 
 /** The longest extracted text a try without an account will read. */
 export const MAXIMUM_DOCUMENT_CHARACTERS = 50_000;
